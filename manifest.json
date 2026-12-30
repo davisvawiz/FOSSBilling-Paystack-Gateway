@@ -4,7 +4,7 @@
   "id": "paystack",
   "name": "Paystack Payment Gateway",
   "description": "Accept Paystack payments in FOSSBilling with server-side transaction verification.",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "author": {
     "name": "Davis Vawiz",
     "url": "https://davisvawiz.space"

@@ -1,266 +1,105 @@
-Respiratory – FOSSBilling Paystack Gateway
+# FOSSBilling Paystack Gateway
 
-<p align="center">
-  <img src="https://tukuz.com/wp-content/uploads/2020/10/paystack-logo-vector.png" alt="DaviHost" width="150">
-</p><p align="center">
-  <strong>A modern Paystack payment gateway for FOSSBilling.</strong>
-  <br>
-  Secure payments. Automated invoice settlement. Beautiful checkout experience.
-</p><p align="center">
-  <img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge" alt="Apache 2.0">
-  <img src="https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.0+">
-  <img src="https://img.shields.io/badge/FOSSBilling-0.8.9-success?style=for-the-badge" alt="FOSSBilling 0.8.9">
-</p><p align="center">
-  <img src="https://img.shields.io/badge/Status-Working-brightgreen?style=for-the-badge" alt="Working">
-  <img src="https://img.shields.io/badge/Paystack-Integrated-00C3F7?style=for-the-badge&logo=paystack&logoColor=white" alt="Paystack">
-  <img src="https://img.shields.io/badge/Contributions-Welcome-orange?style=for-the-badge" alt="Contributions welcome">
-</p>---
+A Paystack payment gateway integration for [FOSSBilling](https://fossbilling.org/).
 
-📖 About
+**Developer:** [Davis Vawiz](https://davisvawiz.space)  
+**Version:** 1.2.0  
+**License:** Apache-2.0
 
-Respiratory is a Paystack payment gateway integration developed for FOSSBilling.
+[**View Demo**](https://demo.davisvawiz.space) · [**Donate to support development**](https://davisvawiz.space/donate) · [**Source code on GitHub**](https://github.com/davisvawiz/fossbilling-paystack)
 
-It brings Paystack's secure payment infrastructure into FOSSBilling, allowing customers to pay invoices conveniently through Paystack's checkout popup.
+**Demo notice:** The demo is frontend-only and is provided to preview the interface and see how the integration is presented. It is not a live FOSSBilling installation and does not process real Paystack payments.
 
-The integration handles server-side transaction verification, automatic invoice settlement, transaction validation, and customer redirects.
+This is an independent community integration. It is not an official product of FOSSBilling or Paystack.
 
-Built with reliability, security, and customer experience in mind.
+## Demo and donations
 
-✨ Features
+Visit the [frontend demo](https://demo.davisvawiz.space) to preview the interface and see how the integration works from the customer's perspective. The demo is frontend-only: it is not connected to a live FOSSBilling backend and must not be used to make real payments.
 
-- 💳 Paystack popup checkout integration.
-- 🔐 Secure server-side transaction verification.
-- ⚡ Automatic invoice payment processing.
-- ✅ Automatic invoice status updates after successful payment.
-- 🔄 Automatic customer redirection after payment.
-- 🎨 Beautiful animated payment confirmation screen.
-- 🛡️ Duplicate transaction protection.
-- 💰 Invoice amount verification.
-- 🌍 Currency validation.
-- 🧾 FOSSBilling-native transaction processing.
-- 🧪 Separate test and live API credentials.
-- 📱 Responsive payment confirmation experience.
+If this project is useful to you, you can [donate to support ongoing development](https://davisvawiz.space/donate). Donations are optional and do not affect the rights granted by the Apache-2.0 license.
 
-🎬 See It In Action
+## Features
 
-Want to see how the integration works?
-
-Visit our live demonstration:
-
-<p align="center">
-  <a href="https://my.davihost.com/">
-    <img src="https://img.shields.io/badge/LIVE%20DEMO-See%20Paystack%20Integration-00C3F7?style=for-the-badge" alt="Live Demo">
-  </a>
-</p>https://my.davihost.com/
-
-Experience the FOSSBilling invoice payment workflow and Paystack checkout integration.
-
-🔄 How It Works
-
-The payment workflow is designed to provide a seamless experience from checkout to invoice settlement.
-
-Customer opens an invoice
-          |
-          v
-      Clicks Pay Now
-          |
-          v
-   Paystack popup opens
-          |
-          v
- Customer completes payment
-          |
-          v
- Server verifies transaction
-          |
-          v
- FOSSBilling receives IPN
-          |
-          v
- Transaction is validated
-          |
-          v
- Invoice is automatically paid
-          |
-          v
- Animated confirmation screen
-          |
-          v
- Customer returns to invoice
-
-Successful popup completion alone does not mark an invoice as paid. Payment must first be verified and processed by FOSSBilling.
-
-📦 Installation
-
-1. Clone the repository
-
-git clone https://github.com/davisvawiz/FOSSBilling-Paystack-Gateway.git
-
-2. Install the payment adapter
-
-Copy:
-
-Paystack.php
-
-Into your FOSSBilling installation:
-
-/src/library/Payment/Adapter/
-
-3. Install the Paystack logo
-
-Copy:
-
-paystack.png
-
-Into:
-
-/html/assets/img/gateways/
-
-4. Enable Paystack
-
-Log in to your FOSSBilling administrator panel.
-
-Navigate to:
-
-System Settings
-    |
-Payment Gateways
-    |
-Paystack
-    |
-Configure API Keys
-    |
-Enable
-
-5. Clear the cache
-
-Clear your FOSSBilling cache after installing or updating the gateway.
-
-Paystack should now be available as a payment option during invoice checkout.
-
-⚙️ Configuration
-
-Configure your Paystack API credentials inside the FOSSBilling administrator panel.
-
-Setting| Description
-Live Public Key| Paystack live public key
-Live Secret Key| Paystack live secret key
-Test Public Key| Paystack test public key
-Test Secret Key| Paystack test secret key
-
-Recommended: Start with test credentials and complete a full invoice payment before switching to live mode.
-
-Never expose your Paystack secret key in frontend JavaScript or public repositories.
-
-📋 Requirements
-
-- FOSSBilling 0.8.9
-- PHP 8.0 or newer
-- A Paystack merchant account
-- Valid Paystack API credentials
-- PHP cURL extension enabled
-
-🔐 Security and Reliability
-
-Payment security and accurate invoice settlement are essential.
-
-Respiratory incorporates:
-
-- Server-side Paystack transaction verification.
-- Secret-key-based API authentication.
-- Invoice amount validation.
-- Currency validation.
-- Transaction reference validation.
+- Paystack InlineJS checkout.
+- Separate test and live API credentials.
+- Server-side transaction verification.
+- Invoice amount and currency validation.
 - Duplicate transaction protection.
-- FOSSBilling-native payment processing.
-- Controlled payment confirmation and redirects.
+- FOSSBilling-native transaction processing.
+- Customer return and invoice status handling.
 
-The gateway does not rely solely on the browser's payment-success callback to establish payment completion.
+## Requirements
 
-🛠️ Troubleshooting
+- FOSSBilling 0.8.9 (verify compatibility with your installed release).
+- PHP 8.0 or newer.
+- PHP cURL extension.
+- An active Paystack merchant account and valid API credentials.
 
-Paystack popup does not open
+## Installation
 
-- Check whether Paystack's JavaScript library loads.
-- Check your browser console for JavaScript errors.
-- Verify your public API key.
+1. Back up your FOSSBilling installation.
+2. Copy `Paystack.php` into your FOSSBilling payment adapter directory:
+   `src/library/Payment/Adapter/`
+3. Copy `paystack.png` into:
+   `html/assets/img/gateways/`
+4. Clear the FOSSBilling cache if required by your installation.
+5. Sign in to the FOSSBilling administrator panel and open **System Settings → Payment Gateways**.
+6. Enable **Paystack** and configure your API credentials.
+7. Start with test credentials and complete a full test invoice payment before switching to live mode.
 
-Payment succeeds but invoice remains unpaid
+The adapter references the logo as `paystack.png` in lowercase. Keep the filename lowercase on case-sensitive servers.
 
-- Check FOSSBilling transaction records.
-- Inspect the payment verification response.
-- Check FOSSBilling application logs.
-- Confirm that the notification/IPN request is processed successfully.
+## Configuration
 
-Customer is not redirected
+Configure the following credentials in the FOSSBilling administrator panel:
 
-- Check browser console errors.
-- Verify the FOSSBilling notification endpoint.
-- Check the invoice return URL.
+| Setting | Description |
+| --- | --- |
+| Live Public Key | Paystack live public key |
+| Live Secret Key | Paystack live secret key |
+| Test Public Key | Paystack test public key |
+| Test Secret Key | Paystack test secret key |
 
-For bugs or technical assistance, please open an issue in this repository.
+Never expose your Paystack secret key in frontend JavaScript, screenshots, issue reports, or public repositories.
 
-🗺️ Roadmap
+## Payment verification
 
-Potential future enhancements:
+The browser checkout result is not treated as proof of payment. The adapter verifies the transaction with Paystack's server-side API and validates the transaction details before processing the invoice through FOSSBilling.
 
-- [ ] Enhanced webhook integration.
-- [ ] Subscription payment support.
-- [ ] Refund management.
-- [ ] Advanced transaction logging.
-- [ ] Expanded currency support.
-- [ ] Additional gateway configuration options.
-- [ ] Further checkout experience improvements.
+Use HTTPS and keep FOSSBilling, PHP, and this gateway updated. Test successful, failed, duplicate, and interrupted payment flows in a staging environment before production use.
 
-🤝 Contributing
+## Troubleshooting
 
-Contributions are welcome!
+**Paystack checkout does not open**
+- Confirm that the public key is configured correctly.
+- Check browser developer tools for JavaScript errors.
+- Confirm that the customer's browser can load Paystack's checkout script.
 
-Whether you are fixing bugs, improving security, enhancing the checkout experience, or adding new functionality, your contributions are appreciated.
+**Payment succeeds but the invoice remains unpaid**
+- Check FOSSBilling transaction records and application logs.
+- Confirm that the secret key is correct.
+- Check the server's outbound HTTPS connectivity to the Paystack API.
+- Confirm that the transaction amount and currency match the invoice.
 
-You can contribute by:
+**Customer is not returned to the invoice**
+- Check the invoice return URL and FOSSBilling application logs.
+- Check for browser or network errors during the return step.
 
-- Reporting bugs.
-- Suggesting improvements.
-- Submitting pull requests.
-- Improving documentation.
-- Testing compatibility with newer FOSSBilling releases.
+For defects or feature requests, open an issue in the GitHub repository.
 
-Together, we can make Paystack integration better for the FOSSBilling community.
+## Contributing
 
-👨‍💻 Author
+Bug reports, compatibility testing, documentation improvements, and pull requests are welcome. Please include your FOSSBilling version, PHP version, and sanitized error details when reporting a problem. Never include API secrets or customer payment information.
 
-Davis Vawiz
+## Developer and support
 
-Developer and maintainer of Respiratory – FOSSBilling Paystack Gateway.
+- Developer: [Davis Vawiz](https://davisvawiz.space)
+- GitHub: https://github.com/davisvawiz
+- Demo: https://demo.davisvawiz.space (frontend-only preview)
+- Donations: https://davisvawiz.space/donate
 
-- 🌐 Website: https://davisvawiz.space/
-- 🐙 GitHub: https://github.com/davisvawiz
+Donations are voluntary and are not required to use, modify, or redistribute this software under its license.
 
-🌐 Recommended Hosting – DaviHost
+## License
 
-Looking for reliable hosting for your website or business?
-
-Check out DaviHost, a hosting service by Davis Vawiz.
-
-<p align="center">
-  <a href="https://davihost.com/">
-    <img src="https://ke.davihost.com/logo.png" alt="DaviHost Logo" width="190">
-  </a>
-  <br>
-  <strong>Build. Host. Grow.</strong>
-  <br>
-  <a href="https://davihost.com/">Visit DaviHost →</a>
-</p>📄 License
-
-This project is licensed under the Apache License 2.0.
-
-See the "LICENSE" (LICENSE) file for details.
-
----
-
-<p align="center">
-  Made with ❤️ by <a href="https://davisvawiz.space/">Davis Vawiz</a>
-  <br>
-  Built for the FOSSBilling ecosystem.
-</p>
+This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).

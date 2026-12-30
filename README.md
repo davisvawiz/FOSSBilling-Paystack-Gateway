@@ -3,7 +3,7 @@
 A Paystack payment gateway integration for [FOSSBilling](https://fossbilling.org/).
 
 **Developer:** [Davis Vawiz](https://davisvawiz.space)  
-**Version:** 1.2.0  
+**Version:** 1.2.2  
 **License:** Apache-2.0
 
 [**View Demo**](https://demo.davisvawiz.space) · [**Donate to support development**](https://davisvawiz.space/donate) · [**Source code on GitHub**](https://github.com/davisvawiz/fossbilling-paystack)
